@@ -1,5 +1,5 @@
 %Esta funcion calcula Latm y Lbf es condiciones normales
-function [Lb, Lbf, Latm] = Calcular_Lb_std(d_m, f_Hz)
+function [Lbf, Latm] = Calcular_Lb_std(d_m, f_Hz)
     % Constante de la velocidad de la luz en el vacio (m/s)
     c = 3e8; 
     
@@ -18,6 +18,4 @@ function [Lb, Lbf, Latm] = Calcular_Lb_std(d_m, f_Hz)
     
     Latm = gaspl(d_m, f_Hz, T_C, P_hPa, rho_v_gm3);
     
-    % 3. Perdidas totales (Lb) en dB
-    Lb = Lbf + Latm;
 end
