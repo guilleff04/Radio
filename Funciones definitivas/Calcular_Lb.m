@@ -1,6 +1,4 @@
-function [Lb] = Calcular_Lb(d, f, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo, sigma_ee, epsilon_r, sigma, horizontal, Obst)
-
-[Lbf, Lad_atm] = Calcular_Lb_std(d, f);
+function [Lb] = Calcular_Lad(d, f, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo, sigma_ee, epsilon_r, sigma, horizontal, Obst)
 
 if (Obst == 1)
     Lad_dif = Calcular_Lad_dif(d, f, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo);
