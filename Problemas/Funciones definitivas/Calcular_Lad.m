@@ -3,7 +3,7 @@ function [Lad, Lad_dif, Lad_atm, Lbf] = Calcular_Lad(lambda, Rt, d, f, K, h_et1,
     [Lbf, Lad_atm] = Calcular_Lb_std(lambda, d, f);
 
     if (Obst == 1)
-        Lad_dif = Calcular_Lad_dif(lambda, Rt, d, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo);
+        Lad_dif = Calcular_Lad_dif(lambda, Rt, d, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo);git statu
         Lad = Lad_dif+Lad_atm;
     else
         [Lad_ref, Lad_dif] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee_et1, h_et2, ee_et2, sigma_ee, epsilon_r, sigma, horizontal);
