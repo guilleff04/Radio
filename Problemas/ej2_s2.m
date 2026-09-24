@@ -23,11 +23,17 @@ epsilon_r = 70;
 Obst = 0;
 horizontal = 1;
 
-[Lbf, Lad_atm] = Calcular_Lb_std(d, f);
-
-Lb = Calcular_Lb(d, f, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo, sigma_ee, epsilon_r, sigma, horizontal, Obst);
+[Lb, Lbf, Lad_dif, Lad_atm] = Calcular_Lb(d, f, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo, sigma_ee, epsilon_r, sigma, horizontal, Obst);
 
 %Para futuro hacer este código a parte
 Prx = Ptx+G-Lb+G;
 fprintf("Prx = %d dBW.\n", Prx);
 fprintf("Prx_min = %d dBW.\n", Prx_min);
+
+
+
+
+
+
+%Lb = 140.8133
+%prx = -111.8133dBW
