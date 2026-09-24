@@ -60,7 +60,7 @@ function [Ldif, tipo_caso, c, v, R1, pico_ficticio, pendiente] = Calcular_Ldifra
         % Paso 1: Peores pendientes desde ET1 y ET2
         m_et1mx = max((ee + b - het1 - ee_et1) ./ d1); 
         m_et2mx = max((ee + b - het2 - ee_et2) ./ d2); 
-        
+        disp("m_et2mx = " + m_et2mx + " [m]");
         % Guardamos las pendientes máximas en la salida
         pendiente.m_et1mx = m_et1mx;
         pendiente.m_et2mx = m_et2mx;
