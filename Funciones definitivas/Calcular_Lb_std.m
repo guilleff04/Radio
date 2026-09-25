@@ -1,5 +1,5 @@
-%Esta funcion calcula Latm y Lbf es condiciones normales
-function [Lb, Lbf, Latm] = Calcular_Lb_std(d_m, f_Hz)
+%Esta funcion calcula Latm y Lbf en condiciones normales
+function [Lbf, Latm] = Calcular_Lb_std(d_m, f_Hz)
     % Constante de la velocidad de la luz en el vacio (m/s)
     c = 3e8; 
     
@@ -12,12 +12,14 @@ function [Lb, Lbf, Latm] = Calcular_Lb_std(d_m, f_Hz)
     
     % 2. Perdidas adicionales por gases (Latm) 
     % Valores fijos para atmosfera estandar 
-    T_C = 15; %Temperatua
+    T_C = 15; %Temperatura
     P_hPa = 101300; %Presion
     rho_v_gm3 = 7.5; %Densidad del vapor de agua
     
     Latm = gaspl(d_m, f_Hz, T_C, P_hPa, rho_v_gm3);
     
-    % 3. Perdidas totales (Lb) en dB
-    Lb = Lbf + Latm;
+    %Mostrar resultados
+    disp(['Pérdidas en el espacio libre (Lbf): ', num2str(Lbf), ' dB']);
+    disp(['Atenuación por gases (Latm): ', num2str(Latm), ' dB']);
+    
 end
