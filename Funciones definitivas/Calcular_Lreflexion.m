@@ -1,5 +1,17 @@
 % Esta funcion calcula la perdida por reflexion o por difraccion por tierra esférica
 function [Lad, caso] = Calcular_Lreflexion(d, f, het1, ee_et1, het2, ee_et2, K, epsilon_r, sigma, sigma_ee, pol)
+    % Parámetros de entrada:
+    % d: Distancia total entre antenas (m)
+    % f: Frecuencia (Hz)
+    % het1, het2: Alturas de las antenas (m)
+    % ee_et1, ee_et2: Elevaciones del terreno en las bases de las antenas (m)
+    % K: Factor de radio terrestre equivalente
+    % RT: Radio de la Tierra (m)
+    % epsilon_r: Permitividad relativa del terreno
+    % sigma: Conductividad del terreno (S/m)
+    % sigma_ee: Desviación típica de elevaciones del terreno en zona de reflexión (m)
+    % pol: Polarización de la antena ('V' para vertical, 'H' para horizontal)
+
     % Parámetros base
     RT = 6371000; % Radio de la Tierra (m)
     c_luz = 3e8;
@@ -153,7 +165,7 @@ function [Lad, caso] = Calcular_Lreflexion(d, f, het1, ee_et1, het2, ee_et2, K, 
     end
     
     disp('==================================================');
-    disp(['>> PÉRDIDAS ADICIONALES (Lad) = ', num2str(Lad), ' dB']);
+    disp([' PÉRDIDAS ADICIONALES (Lad) = ', num2str(Lad), ' dB']);
     disp('==================================================');
     
     % Función auxiliar para evaluar G(Y)

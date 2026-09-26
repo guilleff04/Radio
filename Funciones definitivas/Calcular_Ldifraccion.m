@@ -1,4 +1,13 @@
 function Ldif = Calcular_Ldifraccion(d1, ee_et1, ee_et2, ee, d, f, het1, het2, K)
+    % Parámetros de entrada:
+    % d1: Vector con las distancias desde el transmisor 1 al obstáculo i (m)
+    % ee_et1, ee_et2: Elevaciones del terreno en las bases de las antenas (m)
+    % ee: Vector con las elevaciones del terreno de cada obstáculo (m)
+    % d: Distancia total entre antenas (m)
+    % f: Frecuencia de operación (Hz)
+    % het1, het2: Alturas de las antenas (m)
+    % K: Factor de radio terrestre equivalente
+    
     % 1. Parámetros básicos y cálculos generales
     d2 = d - d1; 
     velocidad_luz = 3e8; 
