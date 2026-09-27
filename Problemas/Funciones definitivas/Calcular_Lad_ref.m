@@ -31,6 +31,7 @@ function [Lad_ref, Lad_dif_te] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee
     fprintf("d_max = %d m.\n", d_max);
 
     phi_min_rad = ((5400/(f*10^-6))^(1/3))*10^(-3);
+    fprintf("phi_min = %d rad.\n", phi_min_rad);
 
     if (phi>phi_min_rad)
         %Reflexión y no difracción
