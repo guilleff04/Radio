@@ -58,7 +58,9 @@ function Ldif = Calcular_Ldifraccion(d1, ee_et1, ee_et2, ee, d, f, het1, het2, K
             v_eval = v_fic;
         end
         
-        Ldif = 6.9 + 20 * log10(sqrt((v_eval - 0.1)^2 + 1) + v_eval - 0.1); 
+        L_cu = 6.9 + 20 * log10(sqrt((v_eval - 0.1)^2 + 1) + v_eval - 0.1); 
+        Ldif= L_cu + (1 - exp(-L_cu / 6)) * (10 + 0.02 * (d / 1000));
+
     end
     
     % 3. Impresión de resultados por consola
@@ -95,6 +97,7 @@ function Ldif = Calcular_Ldifraccion(d1, ee_et1, ee_et2, ee, d, f, het1, het2, K
     end
     
     disp(['>> Valor final v evaluado         = ', num2str(v_eval)]);
+    disp(['>> Pérdidas por arista de cuchillo (Lcu) = ', num2str(L_cu), ' dB']);
     disp(['>> PÉRDIDAS POR DIFRACCIÓN (Ldif) = ', num2str(Ldif), ' dB']);
     disp('==================================================');
 end
