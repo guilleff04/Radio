@@ -12,6 +12,10 @@ function [Lbf, Latm] = Calcular_Lb_std(lambda, d_m, f_Hz)
     P_hPa = 101300; %Presion
     rho_v_gm3 = 7.5; %Densidad del vapor de agua
     
-    Latm = gaspl(d_m, f_Hz, T_C, P_hPa, rho_v_gm3);
+    if (f_Hz >= 1e9)
+        Latm = gaspl(d_m, f_Hz, T_C, P_hPa, rho_v_gm3);
+    else
+        Latm = 0;
+    end
     fprintf("Latm = %d dB\n", Latm);
 end

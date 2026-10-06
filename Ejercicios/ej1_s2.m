@@ -1,12 +1,14 @@
 clear
 clc
 
+c = 3e8;   
 f = 10*10^9;
+lambda = c/f;
 E_et2 = 70;
 G = 23;
 Lt = 1.5;
-
 K = 4/3;
+Rt = 6371*10^3;
 d = 28*10^3;
 h_et1 = 25;
 ee_et1 = 750;
@@ -14,20 +16,13 @@ h_et2 = 15;
 ee_et2 = 830;
 do1 = [4.3*10^3; 12.2*10^3; 18*10^3; 22.5*10^3];
 eeo = [775; 790; 807; 815];
-sigma_ee = 0;
-sigma = 0;
-epsilon_r = 0;
+Uni=0;
 
+[Lbf, Latm] = Calcular_Lb_std(lambda, d, f);
+Lad_dif = Calcular_Lad_dif(lambda, Rt, d, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo, Uni);
 
-Obst = 1;
-horizontal = 1;
+Lb = Lbf + Latm + Lad_dif;
 
-[Lb, Lbf, Lad_dif, Lad_atm] = Calcular_Lb(d, f, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo, sigma_ee, epsilon_r, sigma, horizontal, Obst);
-
-
-%Para futuro hacer este código a parte
-c = 3e8;   
-lambda = c/f;
 
 e_o = 1;
 e_r = e_o/sqrt(10^((Lb-Lbf)/10));

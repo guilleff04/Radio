@@ -35,6 +35,7 @@ function [Lad_ref, Lad_dif_te] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee
 
     if (phi>phi_min_rad)
         %Reflexión y no difracción
+        fprintf("Se produce reflexión.\n");
         Lad_dif_te = 0;
         %Desviación de rayos
         D_ref = (1+(5/(16*K))*((d2*10^(-3)*(d1*10^(-3))^2)/(d*10^(-3)*hp_et1)))^(-1/2);
@@ -82,6 +83,7 @@ function [Lad_ref, Lad_dif_te] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee
     else
         %Difraccion por tierra esferica
         Lad_ref = 0;
+        fprintf("Se produce difracción por tierra esférica.\n");
         
         if (d<d_max)
             %Calculo para variables de funciones F y G

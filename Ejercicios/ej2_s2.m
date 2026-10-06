@@ -1,7 +1,10 @@
 clear
 clc
 
+c=3e8; %m/s
 f = 9*10^9;
+lambda = c/f; %m
+Rt = 6371e3; %m
 Prx_min = -110;
 G = 22;
 Lt = 0;
@@ -13,17 +16,15 @@ h_et1 = 15;
 ee_et1 = 230;
 h_et2 = 25;
 ee_et2 = 270;
-do1 = [4.3*10^3; 12.2*10^3; 18*10^3; 22.5*10^3];
-eeo = [775; 790; 807; 815];
 sigma_ee = 0.15;
 sigma = 5;
 epsilon_r = 70;
-
-
-Obst = 0;
 horizontal = 1;
 
-[Lb, Lbf, Lad_dif, Lad_atm] = Calcular_Lb(d, f, K, h_et1, ee_et1, h_et2, ee_et2, do1, eeo, sigma_ee, epsilon_r, sigma, horizontal, Obst);
+[Lbf, Latm] = Calcular_Lb_std(lambda, d, f);
+[Lad_ref, Lad_dif_te] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee_et1, h_et2, ee_et2, sigma_ee, epsilon_r, sigma, horizontal)
+
+Lb = Lbf + Latm + Lad_ref + Lad_dif_te;
 
 %Para futuro hacer este código a parte
 Prx = Ptx+G-Lb+G;

@@ -76,43 +76,47 @@ rxaux = rxsite('Latitude',lats(1:end), 'Longitude',lons(1:end), 'Antenna', 'isot
 d1km = distance(et1_m,rxaux,'geodesic')/1000;
 ee=elevation(rxaux);
 
-viewer = siteviewer;
-show(et1_m)
-show(et2_m)
-pd = propagationData(lats,lons,'cota',ee);
-plot(pd)
+%viewer = siteviewer;
+%show(et1_m)
+%show(et2_m)
+%pd = propagationData(lats,lons,'cota',ee);
+%plot(pd)
 
-figure(1)
-plot(d1km,ee,'k')
-axis([0 d1km(end) min(ee)-100 max(ee)+100]);
+
 
 
 %% Análisis Obstáculo redondeado:
-K=4/3;
+K = [2/3; 0.75; 1; 4/3];
 R=earthRadius('m');
-
-lamda=3e8/f;
+lamda=3e8/f; %longitud de onda en m
 d1m=d1km*1000; %distancia de cada punto a et1 en m 
 d2m=d1m(end)-d1m; %distancia de cada punto a et2 en m
 d=d1m(end) %distancia entre et1 y et2 en m
 
-% Cálculo de la flecha:
-b=(d1m.*d2m)/(2*K*R); %flecha m
-hold on
-plot(d1km,ee+b,'g','LineWidth',2);
+for i = 1 : length(K)
 
-% Rayo directo:
-met1et2=(het2+ee(end)-het1-ee(1))/d; %pendiente entre et1 y et2 en m/m
-y=met1et2*d1m+het1+ee(1); %ecuacion del rayo que une et1 y et2 siguiendo la formulacion y=pendiente_tr*x+b en m
-plot(d1km,y,'b','LineWidth',2);
+       figure(i)
+       plot(d1km,ee,'k')
+       axis([0 d1km(end) min(ee)-100 max(ee)+100]);
 
-% Primer radio de Fresnel:
-R1=sqrt(lamda*((d1m.*d2m)./(d1m+d2m))); %primer radio de Fresnel m
-plot(d1km,y+R1,'r','LineWidth',2);
-plot(d1km,y-R1,'r','LineWidth',2);
+       % Cálculo de la flecha:
+       b=(d1m.*d2m)/(2*K(i)*R); %flecha m
+       hold on
+       plot(d1km,ee+b,'g','LineWidth',2);
 
-condicion = -0.55*R1; % condición de despejamiento insuficiente  
-plot(d1km,y+condicion,'m','LineWidth',2)
+       % Rayo directo:
+       met1et2=(het2+ee(end)-het1-ee(1))/d; %pendiente entre et1 y et2 en m/m
+       y=met1et2*d1m+het1+ee(1); %ecuacion del rayo que une et1 y et2 siguiendo la formulacion y=pendiente_tr*x+b en m
+       plot(d1km,y,'b','LineWidth',2);
 
-fprintf("ee1 = %d m.\n", ee(1));
-fprintf("ee2 = %d m.\n", ee(end));
+       % Primer radio de Fresnel:
+       R1=sqrt(lamda*((d1m.*d2m)./(d1m+d2m))); %primer radio de Fresnel m
+       plot(d1km,y+R1,'r','LineWidth',2);
+       plot(d1km,y-R1,'r','LineWidth',2);
+
+       condicion = -0.55*R1; % condición de despejamiento insuficiente  
+       plot(d1km,y+condicion,'m','LineWidth',2)
+
+       fprintf("ee1 = %d m.\n", ee(1));
+       fprintf("ee2 = %d m.\n", ee(end));
+end
