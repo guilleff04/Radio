@@ -1,0 +1,19 @@
+function [F0_01, F_q]=Calcular_desvanecimiento_terrenal(f, d, R0_01, k, alfa, q)
+    
+    %Cálculo desvanecimiento superado en el 0.01% de un año medio     
+    gamma_r = k*R0_01^(alfa);
+    d_eff = d/(0.477*(d*10^(-3))^0.633*R0_01^(0.073*alfa)*(f*10^(-9))^0.123-(100.579*(1-exp(-0.024*(d*10^(-3)))))); % d en km y f en GHz
+    F0_01 = gamma_r*d_eff;
+
+    %Cálculo desvanecimiento superado en el q% de un año medio
+    if (f>= 10^9)
+        C0 = 0.12+0.4*log10((f/10)^0.8);    % f en Hz
+    else
+        C0 = 0.12;
+    end
+    C1 = 0.07^C0*0.12^(1-C0);
+    C2 = 0.855*C0+0.546*(1-C0);
+    C3 = 0.139*C0+0.043*(1-C0);
+    F_q = F0_01*C1*q^(-C2-C3*log10(q));
+    
+end 

@@ -1,0 +1,13 @@
+function [XPD_u]=Calcular_despolarizacion_terrenal(f, F_q)
+
+    U = 15+30*log10(f*10^(-9)); % f en GHz
+
+    if (f>=8e9 && f<20e9)
+        V = 12.8*f^(0.19);
+    elseif (f>=20e9 && f<35e9)
+        V = 22.6;
+    end
+
+    XPD_u = U-V*log10(F_q);
+
+end
