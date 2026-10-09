@@ -1,7 +1,7 @@
 %% DATOS de propagacion
 % Se asume que het1 y het2 ya están cargados en el workspace desde ejercicios anteriores
-minstepmax_het1=[het1 1 70]; %margen de variacion de la altura de et1: minimo pasos maximo en m
-minstepmax_het2=[het2 1 70]; %margen de variacion de la altura de et2: minimo pasos maximo en m
+minstepmax_het1=[10 1 70]; %margen de variacion de la altura de et1: minimo pasos maximo en m
+minstepmax_het2=[10 1 70]; %margen de variacion de la altura de et2: minimo pasos maximo en m
 
 uve_requerida=-0.78; % uve necesaria para conseguir despejamiento suficiente (difracción nula)
 
@@ -21,7 +21,7 @@ R1=sqrt(lamda .* (d1m .* d2m) ./ d); %primer radio de Fresnel m
 uve=sqrt(2) .* c ./ R1; %parametro difraccion m
 
 [uvemx,aux]=max(uve);
-clearMap(viewer)
+%clearMap(viewer)
 show(et1_m)
 show(et2_m)
 peorobs=rxaux(aux);

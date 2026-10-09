@@ -1,4 +1,4 @@
-function Ldif = Calcular_Bullington(d1, ee_et1, ee_et2, ee, d, f, het1, het2, K)
+function [L_cu, Ldif] = Calcular_Bullington(d1, ee_et1, ee_et2, ee, d, f, het1, het2, K)
     % Cálculos generales
     d2 = d - d1;
     velocidad_luz = 3e8;
@@ -16,9 +16,9 @@ function Ldif = Calcular_Bullington(d1, ee_et1, ee_et2, ee, d, f, het1, het2, K)
     picos_conflictivos = v > -0.78;
     num_picos = sum(picos_conflictivos);
 
-    disp('==================================================');
-    disp('           TESTEO DEL CÁLCULO (BULLINGTON)        ');
-    disp('==================================================');
+    % disp('==================================================');
+    % disp('           TESTEO DEL CÁLCULO (BULLINGTON)        ');
+    % disp('==================================================');
 
     if num_picos == 0
         Ldif = 0;
@@ -41,19 +41,19 @@ function Ldif = Calcular_Bullington(d1, ee_et1, ee_et2, ee, d, f, het1, het2, K)
             
             idx_max = find(v == v_eval, 1); % Localizamos qué obstáculo es el dominante
 
-            disp('>> ESCENARIO: PASO 3.a (Máxima pendiente Tx <= pendiente rayo)');
-            disp('--------------------------------------------------');
-            disp(['Pendiente del transmisor al obstáculo : ', num2str(m_et1mx)]);
-            disp(['Pendiente del rayo directo            : ', num2str(m_et1_et2)]);
-            disp(' ');
-            disp('--- Datos del obstáculo dominante ---');
-            disp(['Flecha del obstáculo (b)              : ', num2str(b(idx_max)), ' m']);
-            disp(['Altura del rayo en el obstáculo (y)   : ', num2str(y(idx_max)), ' m']);
-            disp(['Despejamiento del obstáculo (c)       : ', num2str(c(idx_max)), ' m']);
-            disp(['1er radio de Fresnel (R1)             : ', num2str(R1(idx_max)), ' m']);
-            disp(['Parámetro de difracción del obstáculo : ', num2str(v(idx_max))]);
-            disp(' ');
-            disp(['Pérdidas de difracción debidas al obstáculo de máx pte (Lcu): ', num2str(L_cu), ' dB']);
+             disp('>> ESCENARIO: PASO 3.a (Máxima pendiente Tx <= pendiente rayo)');
+             disp('--------------------------------------------------');
+             disp(['Pendiente del transmisor al obstáculo : ', num2str(m_et1mx)]);
+             disp(['Pendiente del rayo directo            : ', num2str(m_et1_et2)]);
+             disp(' ');
+             disp('--- Datos del obstáculo dominante ---');
+             disp(['Flecha del obstáculo (b)              : ', num2str(b(idx_max)), ' m']);
+             disp(['Altura del rayo en el obstáculo (y)   : ', num2str(y(idx_max)), ' m']);
+             disp(['Despejamiento del obstáculo (c)       : ', num2str(c(idx_max)), ' m']);
+             disp(['1er radio de Fresnel (R1)             : ', num2str(R1(idx_max)), ' m']);
+             disp(['Parámetro de difracción del obstáculo : ', num2str(v(idx_max))]);
+             disp(' ');
+             disp(['Pérdidas de difracción debidas al obstáculo de máx pte (Lcu): ', num2str(L_cu), ' dB']);
             
         else
             % PASO 3.b: Máxima pendiente Tx mayor que el rayo[cite: 9]
@@ -74,25 +74,25 @@ function Ldif = Calcular_Bullington(d1, ee_et1, ee_et2, ee, d, f, het1, het2, K)
             % 2. Pérdidas totales con corrección por obstáculo redondeado[cite: 7, 9]
             Ldif = L_cu + (1 - exp(-L_cu / 6)) * (10 + 0.02 * (d / 1000));
 
-            disp('>> ESCENARIO: PASO 3.b (Máxima pendiente Tx > pendiente rayo)');
-            disp('--------------------------------------------------');
-            disp(['Pendiente máxima del Tx a un obstáculo: ', num2str(m_et1mx)]);
-            disp(['Pendiente máxima del Rx a un obstáculo: ', num2str(m_et2mx)]);
-            disp(' ');
-            disp('--- Datos del obstáculo ficticio ---');
-            disp(['Distancia del Tx al obs ficticio      : ', num2str(d1_fic / 1000), ' km']);
-            disp(['Distancia del Rx al obs ficticio      : ', num2str(d2_fic / 1000), ' km']);
-            disp(['Elevación del obstáculo ficticio      : ', num2str(ee_fic), ' m']);
-            disp(['Altura del rayo en el obs ficticio    : ', num2str(y_fic), ' m']);
-            disp(['Despejamiento del obstáculo ficticio  : ', num2str(c_fic), ' m']);
-            disp(['1er radio Fresnel obs ficticio (R1)   : ', num2str(R1_fic), ' m']);
-            disp(['Parámetro difracción obs ficticio     : ', num2str(v_fic)]);
-            disp(' ');
-            disp(['Pérdidas de difracción debidas al obstáculo ficticio (Lcu)  : ', num2str(L_cu), ' dB']);
+             disp('>> ESCENARIO: PASO 3.b (Máxima pendiente Tx > pendiente rayo)');
+             disp('--------------------------------------------------');
+             disp(['Pendiente máxima del Tx a un obstáculo: ', num2str(m_et1mx)]);
+             disp(['Pendiente máxima del Rx a un obstáculo: ', num2str(m_et2mx)]);
+             disp(' ');
+             disp('--- Datos del obstáculo ficticio ---');
+             disp(['Distancia del Tx al obs ficticio      : ', num2str(d1_fic / 1000), ' km']);
+             disp(['Distancia del Rx al obs ficticio      : ', num2str(d2_fic / 1000), ' km']);
+             disp(['Elevación del obstáculo ficticio      : ', num2str(ee_fic), ' m']);
+             disp(['Altura del rayo en el obs ficticio    : ', num2str(y_fic), ' m']);
+             disp(['Despejamiento del obstáculo ficticio  : ', num2str(c_fic), ' m']);
+             disp(['1er radio Fresnel obs ficticio (R1)   : ', num2str(R1_fic), ' m']);
+             disp(['Parámetro difracción obs ficticio     : ', num2str(v_fic)]);
+             disp(' ');
+             disp(['Pérdidas de difracción debidas al obstáculo ficticio (Lcu)  : ', num2str(L_cu), ' dB']); 
         end
     end
     
-    disp('--------------------------------------------------');
-    disp(['Pérdidas de difracción totales                        : ', num2str(Ldif), ' dB']);
-    disp('==================================================');
+     disp('--------------------------------------------------');
+     disp(['Pérdidas de difracción totales                        : ', num2str(Ldif), ' dB']);
+     disp('==================================================');
 end
