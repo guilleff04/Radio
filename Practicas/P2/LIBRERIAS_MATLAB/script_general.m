@@ -185,16 +185,16 @@ colorbar
 clear
 close all
 clc
-minfreq=; 
-maxfreq=;
+minfreq=1900e6; 
+maxfreq=2500e6;
 stepfreq=(maxfreq-minfreq)/10;
 freq=(maxfreq+minfreq)/2;
 barrido=minfreq:stepfreq:maxfreq;
 tipo=3;
 estrcutura_dielectrico=dielectric('Air'); %aire
 lef=3e8/(sqrt(estrcutura_dielectrico.EpsilonR)*freq);
-Lpatch=;
-Wpatch=;
+Lpatch=0.06818;
+Wpatch=0.0818182;
 grosor_patch=0.01*lef;
 Lmasa=lef;
 Wmasa=lef;
