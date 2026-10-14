@@ -1,7 +1,7 @@
 %Este ejercicio es de difraccion con obstaculos para varias k
 clc;clear all;
 
-K_vector = [4/3, 0.75 1 4/3];
+K_vector = [2/3, 0.75 1 4/3];
 num_K = length(K_vector);
 
 f=1.8e9;

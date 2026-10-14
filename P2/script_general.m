@@ -16,8 +16,8 @@ freq=(maxfreq+minfreq)/2;
 tipo=1; 
 % Definición de parámetros físicos de la antena
 lambda=(3e8/freq); 
-heigthDP=lambda/2;
-widthDP=lambda/200;
+heigthDP=lambda/2; % Altura de 1.5306 m
+widthDP=lambda/200; %Ancho de 0.0153 m
 % Definición de la antena a simular
 DP1=dipole('Length',heigthDP,'Width',widthDP,'Tilt',0,'TiltAxis',[1 0 0]); % No tocar, genera un objeto tipo antena
 % representa resultados gráficos 3D y 2D en polares
@@ -193,10 +193,10 @@ barrido=minfreq:stepfreq:maxfreq;
 tipo=3;
 estrcutura_dielectrico=dielectric('Air'); %aire
 lef=3e8/(sqrt(estrcutura_dielectrico.EpsilonR)*freq);
-Lpatch=0.0818;
-Wpatch=0.0818;
+Lpatch=0.06818 ;
+Wpatch=0.0818182;
 grosor_patch=0.01*lef;
-Lmasa=lef;
+Lmasa=lef; 
 Wmasa=lef;
 alimentacion=[0.0138 0];
 PARCHE2 = patchMicrostrip('Length',Lpatch, 'Width',Wpatch,'Height',grosor_patch, 'Substrate',estrcutura_dielectrico,'GroundPlaneLength',Lmasa, 'GroundPlaneWidth',Wmasa,'FeedOffset',alimentacion);

@@ -1,4 +1,4 @@
-function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, hnm_et1_m, latitud_deg, h0_km)
+function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, h1, latitud_deg, h0_km)
 % DESV_LLUVIA_ESPACIAL Calcula el desvanecimiento por lluvia para el q% del tiempo
 % en un radioenlace espacial (Tierra-Satélite).
 %
@@ -8,7 +8,7 @@ function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, hnm_et1_m
 %   k, alpha    : Parámetros UIT-R P.838 de frecuencia y polarización.
 %   q           : Porcentaje de tiempo de indisponibilidad (%).
 %   theta_deg   : Elevación de la estación terrena en grados.
-%   hnm_et1_m   : Altura de la estación terrena respecto al nivel del mar (metros).
+%   h1          : Altura de la estación terrena respecto al nivel del mar (metros).
 %   latitud_deg : Latitud de la estación terrena en grados.
 %   h0_km       : Altura media anual de la isoterma de 0ºC en km.
 %
@@ -17,7 +17,7 @@ function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, hnm_et1_m
 
     % Conversiones
     f_GHz = f_Hz / 1e9;
-    hnm_et1 = hnm_et1_m / 1000; % a km
+    eet1 = h1 / 1000; % a km
 
     % Atenuación específica
     gamma_R = k * (R001 ^ alpha);
@@ -27,9 +27,9 @@ function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, hnm_et1_m
     Re = 8500; % Radio efectivo terrestre aproximado para propagación lluvia (km)
     
     if theta_deg >= 5
-        Ls = (hR - hnm_et1) / sind(theta_deg);
+        Ls = (hR - eet1) / sind(theta_deg);
     else
-        Ls = 2 * (hR - hnm_et1) / (sqrt(sind(theta_deg)^2 + (2*(hR - hnm_et1))/Re) + sind(theta_deg));
+        Ls = 2 * (hR - eet1) / (sqrt(sind(theta_deg)^2 + (2*(hR - eet1))/Re) + sind(theta_deg));
     end
     LG = Ls * cosd(theta_deg);
     
@@ -37,12 +37,12 @@ function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, hnm_et1_m
     r001 = 1 / (1 + 0.78 * sqrt((LG * gamma_R) / f_GHz) - 0.38 * (1 - exp(-2 * LG)));
     
     % Condición del ángulo
-    zeta_deg = atand((hR - hnm_et1) / (LG * r001));
+    zeta_deg = atand((hR - eet1) / (LG * r001));
     
     if zeta_deg > theta_deg
         LR = (LG * r001) / cosd(theta_deg);
     else
-        LR = (hR - hnm_et1) / sind(theta_deg);
+        LR = (hR - eet1) / sind(theta_deg);
     end
     
     % Factor de reducción vertical
