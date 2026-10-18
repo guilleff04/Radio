@@ -1,4 +1,4 @@
-function [XPD_u]=Calcular_despolarizacion_espacial(f, q, theta, F_q)
+function [XPD_U]=Calcular_despolarizacion_espacial(f, q, theta, F_q)
 
     switch q    %sigma en º
         case 1
@@ -33,6 +33,7 @@ function [XPD_u]=Calcular_despolarizacion_espacial(f, q, theta, F_q)
         C_f = 35.9*log10(f)-11.3;
     end 
 
-    XPD_u = C_f-C_A+15+C_theta+C_sigma;
+    XPD_U = C_f-C_A+15+C_theta+C_sigma;
+    fprintf('XPD_U = %f dB\n', XPD_U);
 
 end

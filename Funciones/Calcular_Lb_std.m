@@ -4,7 +4,7 @@ function [Lbf, Latm] = Calcular_Lb_std(lambda, d_m, f_Hz)
     % 1. Perdidas en el espacio libre (Lbf) en lineal y en dB
     l_bf = (4 * pi * d_m / lambda)^2; 
     Lbf = 10 * log10(l_bf);
-    fprintf("Lbf = %d dB\n", Lbf);
+    fprintf("Lbf = %f dB\n", Lbf);
     
     % 2. Perdidas adicionales por gases (Latm) 
     % Valores fijos para atmosfera estandar 
@@ -17,5 +17,5 @@ function [Lbf, Latm] = Calcular_Lb_std(lambda, d_m, f_Hz)
     else
         Latm = 0;
     end
-    fprintf("Latm = %d dB\n", Latm);
+    fprintf("Latm = %f dB\n", Latm);
 end

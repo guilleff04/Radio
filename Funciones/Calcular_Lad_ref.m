@@ -7,31 +7,31 @@ function [Lad_ref, Lad_dif_te] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee
     if ((h_et1+ee_et1) > (h_et2+ee_et2))
         d1 = (d/2) + p*cos((phi_p+pi)/3);
         d2 = d - d1;
-        fprintf("d1 = %d m.\n", d1);
-        fprintf("d2 = %d m.\n", d2);
+        fprintf("d1 = %f m.\n", d1);
+        fprintf("d2 = %f m.\n", d2);
     else
         d2 = (d/2) + p*cos((phi_p+pi)/3);
         d1 = d - d2;
-        fprintf("d1 = %d m.\n", d1);
-        fprintf("d2 = %d m.\n", d2);
+        fprintf("d1 = %f m.\n", d1);
+        fprintf("d2 = %f m.\n", d2);
     end
 
     hp_et1 = h_et1 + ee_et1 - (d1^2)/(2*K*Rt);
     hp_et2 = h_et2 + ee_et2 - (d2^2)/(2*K*Rt);
-    fprintf("h'_et1 = %d m.\n", hp_et1);
-    fprintf("h'_et2 = %d m.\n", hp_et2);
+    fprintf("h'_et1 = %f m.\n", hp_et1);
+    fprintf("h'_et2 = %f m.\n", hp_et2);
 
     phi = atan(hp_et1/d1);
-    fprintf("phi = %d rad.\n", phi);
+    fprintf("phi = %f rad.\n", phi);
 
     %Cálculo d max y phi min para comprobación de caso de reflexión o difracción
     d1_max = sqrt((K*Rt+(h_et1+ee_et1))^2-(K*Rt)^2);
     d2_max = sqrt((K*Rt+(h_et2+ee_et2))^2-(K*Rt)^2);
     d_max = d1_max + d2_max;
-    fprintf("d_max = %d m.\n", d_max);
+    fprintf("d_max = %f m.\n", d_max);
 
     phi_min_rad = ((5400/(f*10^-6))^(1/3))*10^(-3);
-    fprintf("phi_min = %d rad.\n", phi_min_rad);
+    fprintf("phi_min = %f rad.\n", phi_min_rad);
 
     if (phi>phi_min_rad)
         %Reflexión y no difracción
@@ -39,10 +39,10 @@ function [Lad_ref, Lad_dif_te] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee
         Lad_dif_te = 0;
         %Desviación de rayos
         D_ref = (1+(5/(16*K))*((d2*10^(-3)*(d1*10^(-3))^2)/(d*10^(-3)*hp_et1)))^(-1/2);
-        fprintf("D_ref = %d.\n", D_ref);
+        fprintf("D_ref = %f.\n", D_ref);
         %Desviación por terreno rugoso
         gamma = (4*pi*sigma_ee*sin(phi))/lambda;   
-        fprintf("gamma = %d.\n", gamma);
+        fprintf("gamma = %f.\n", gamma);
         %Permeabilidad
         epsilon_0 = epsilon_r-j*60*sigma*lambda; 
         if imag(epsilon_0) >= 0
@@ -75,10 +75,10 @@ function [Lad_ref, Lad_dif_te] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee
 
         %Diferencia de camino entre el rayo directo y el reflejado
         delta_L = sqrt(d^2+abs(hp_et1+hp_et2)^2)-sqrt(d^2+abs(hp_et1-hp_et2)^2);  
-        fprintf("delta_l = %d m.\n", delta_L);
+        fprintf("delta_l = %f m.\n", delta_L);
         %Perdidas por reflexión
         Lad_ref = -20*log10(abs(1+Re*exp(-j*(2*pi*delta_L/lambda))));
-        fprintf("Lad_ref = %d dB.\n", Lad_ref);
+        fprintf("Lad_ref = %f dB.\n", Lad_ref);
         
     else
         %Difraccion por tierra esferica
@@ -98,15 +98,15 @@ function [Lad_ref, Lad_dif_te] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee
             c = -y_d;
             R1 = sqrt(lambda*((d1*d2)/(d)));
             v  = sqrt(2)*(c/R1);
-            fprintf("v = %d.\n", v);
+            fprintf("v = %f.\n", v);
 
             %Calculo perdidas por difracción de la tierra esferica
             if (v<=-0.78)
                 Lad_dif_te = 0;
-                fprintf("Lad_dif_te = %d dB.\n", Lad_dif_te);
+                fprintf("Lad_dif_te = %f dB.\n", Lad_dif_te);
             else
                 Lad_dif_te = (1+(v/0.78))*(-F(x)-G(y1)-G(y2));
-                fprintf("Lad_dif_te = %d dB.\n", Lad_dif_te);
+                fprintf("Lad_dif_te = %f dB.\n", Lad_dif_te);
             end
 
         else
@@ -118,7 +118,7 @@ function [Lad_ref, Lad_dif_te] = Calcular_Lad_ref(lambda, Rt, d, f, K, h_et1, ee
 
             %Calculo perdidas por difracción de la tierra esferica
             Lad_dif_te = -F(x)-G(y1)-G(y2);
-            fprintf("Lad_dif_te = %d dB.\n", Lad_dif_te);
+            fprintf("Lad_dif_te = %f dB.\n", Lad_dif_te);
         end
     end
 end

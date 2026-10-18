@@ -2,6 +2,7 @@ function [F0_01, F_q]=Calcular_desvanecimiento_espacial(f, K, Rt, R0_01, k_g, al
     
     %Cálculo desvanecimiento superado en el 0.01% de un año medio 
     gamma_r = k_g*R0_01^(alfa); % dB/km
+    fprintf('gamma_r = %f dB/km\n', gamma_r);
     
     if (theta >= 5) % thetha en grados
         L_s = (h_r-h_nm)/sind(theta);   % h_r y h_nm en km
@@ -26,7 +27,9 @@ function [F0_01, F_q]=Calcular_desvanecimiento_espacial(f, K, Rt, R0_01, k_g, al
 
     v0_01 = 1/(1+sqrt(sind(theta))*((31*(1-exp(-(theta)/(1+epsilon)))*sqrt(L_r*gamma_r))/((f*10^(-9))^2)-0.45));
     d_eff = L_r*v0_01; % d_eff en km 
+    fprintf('d_eff = %f km\n', d_eff);
     F0_01 = gamma_r*d_eff;
+    fprintf('F0_01 = %f dB\n', F0_01);
 
     %Cálculo desvanecimiento superado en el q% de un año medio
     if (q>=1 || abs(lat)>=36)

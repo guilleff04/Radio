@@ -14,7 +14,7 @@ ee_et1=7.835e2; %m
 ee_et2=7.826e2; %m
 d=1.559e+04; %m
 do1=[4.09e3; 8.799e3;  9.85e3;  10.909e3]; %m
-eeo=[780.083; 778.4;  799.299;  781.179]; %m con felcha
+eeo=[780.083; 778.4;  799.299;  781.179]; %m
 Obst=1; %con obstáculo
 %Valores sin importancia
 sigma_ee=0; %m

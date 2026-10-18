@@ -24,11 +24,11 @@ fprintf("MD = %d dB \n", MD);
 k_g=0.1286;
 alfa=1.0214;
 q=0; %Valor sin valor
-[F0_01, ~]=Calcular_desvanecimiento_terrenal(f, d, R0_01, k_g, alfa, q);
-C0 = 3.1158;
-C1 = 0.0224;
-C2 = 1.5088;
-C3 = 0.3421;
+[F0_01, ~]=Calcular_desvanecimiento_terrenal(f, d, R0_01, k_g, alfa, q)
+C0 = 0.2358;
+C1 = 0.1057;
+C2 = 0.6188;
+C3 = 0.0656;
 F_q=MD;
 
 q1=10^((-C2+sqrt(C2^2-4*C3*log10(F_q/(F0_01*C1))))/(2*C3));

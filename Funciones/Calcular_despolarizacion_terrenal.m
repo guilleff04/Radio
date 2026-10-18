@@ -1,4 +1,4 @@
-function [XPD_u]=Calcular_despolarizacion_terrenal(f, F_q)
+function [XPD_U]=Calcular_despolarizacion_terrenal(f, F_q)
 
     U = 15+30*log10(f*10^(-9)); % f en GHz
 
@@ -8,6 +8,7 @@ function [XPD_u]=Calcular_despolarizacion_terrenal(f, F_q)
         V = 22.6;
     end
 
-    XPD_u = U-V*log10(F_q);
+    XPD_U = U-V*log10(F_q);
+    fprintf('XPD_U = %f dB\n', XPD_U);
 
 end
