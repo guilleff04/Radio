@@ -27,7 +27,7 @@ Ptx=26; % dBm
 G_max=34; % dBi
 Lt=0.7; % dB 
 lt=10^(Lt/10); % UN   
-Rb_t=256e3; % bps
+Rb_t=256e6; % bps
 roll_off=0.4;
 M=64;
 
@@ -49,25 +49,28 @@ f_CAG=10^(F_CAG/10); % UN
 Lb = Lbf+Latm+Lad_ref+Lad_dif_te;
 fprintf('Lb = %f dB\n', Lb);
 
-TH = Ptx-Lt+G_max-Lb+G_max-Lt+ G_amp-L1-L2+G_CAG; 
+TH = Ptx-Lt+G_max-Lb+G_max-Lt; 
 fprintf('TH = %f dBm\n', TH);
 
-b_n = Rb_t/log2(M);
-n_antena = (K_B*To*b_n)*10^(-3); % final en mW
+b_n = Rb_t/log2(M)
+n_antena = (K_B*To*b_n)*10^(3); % final en mW
 fprintf('n_antena = %d mW\n', n_antena);
 TH_antena = Ptx-Lt+G_max-Lb+G_max;
 fprintf('TH_antena = %f dBm\n', TH_antena);
+N_antena = 10*log10(n_antena)
 CNR_antena = TH_antena-10*log10(n_antena);
 fprintf('CNR_antena = %f \n', CNR_antena);
 
-n_terminales = (n_antena/lt+K*(To*(lt-1))*b_n/lt)*10^(-3); % final en mW
-fprintf('n_terminales = %f mW\n', n_terminales);
+n_terminales = K_B*b_n*(To/lt+To-To/lt)*10^(3); % final en mW
+fprintf('n_terminales = %d mW\n', n_terminales);
 TH_terminal = TH_antena-Lt;
 fprintf('TH_terminal = %f dBm\n', TH_terminal);
 CNR_terminal = TH_terminal-10*log10(n_terminales);
 fprintf('CNR_terminal = %f \n', CNR_terminal);
 
-n_dem = (n_terminales*g_amp*g_CAG/(l1*l2)+K_B*b_n*To*((f_amp-1)*g_amp*g_CAG/(l1*l2)+(l1-1)*g_CAG/(l1*l2)+(l2-1)*g_CAG/l2+(f_CAG-1)*g_CAG))*10^(-3); % final en mW
-fprintf('n_dem = %f mW\n', n_dem);
-CNR=TH-10*log10(n_dem);
+n_dem = K_B*b_n*To*(g_amp*g_CAG/(lt*l1*l2)+(lt-1)*g_amp*g_CAG/(lt*l1*l2)+(f_amp-1)*g_amp*g_CAG/(l1*l2)+(l1-1)*g_CAG/(l1*l2)+(l2-1)*g_CAG/l2+(f_CAG-1)*g_CAG)*10^(3); % final en mW
+fprintf('n_dem = %d mW\n', n_dem);
+TH_dm = TH+G_amp-L1-L2+G_CAG;
+fprintf('TH_dm = %f dBm\n', TH_dm);
+CNR=TH_dm-10*log10(n_dem);
 fprintf('CNR = %f \n', CNR);
