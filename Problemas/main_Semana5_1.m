@@ -19,10 +19,9 @@ MD=PrxCN- TH; disp(['Margen de Desvanecimiento: ', num2str(MD), ' dB']);
 
 [Rp,~,~,~,~]=itur_p0837_7_annex1(0.01,40.1, -3.2,0);
 
-q = q_terrenal(f, d, Rp, k, alpha, MD); 
+q = q_terrenal(f, d, Rp, k, alpha, MD); disp(['Tasa de indisponibilidad por lluvia a: ', num2str(q), ' %']);
 
 %Utotal=0.05%, calcula MD
-Utotal=0.05; %Indisponibilidad total
-U_eq = (MTTR * 100) / (MTBF + MTTR);disp(['Indisponibilidad por equipos: ', num2str(U_eq), ' %']);
+Utotal=0.05;U_eq = 2*(MTTR * 100) / (MTBF + MTTR);disp(['Indisponibilida %Indisponibilidad total por equipos: ', num2str(U_eq), ' %']);
 q=Utotal-U_eq;disp(['Indisponibilidad por lluvia nueva: ', num2str(q), ' %']);
 Fq=desv_lluvia_terrenal(f, d, Rp, k, alpha, q);disp(['Fq=MD: ', num2str(Fq), ' dB']);

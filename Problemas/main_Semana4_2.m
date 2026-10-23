@@ -12,7 +12,8 @@ ee_et1=18;het1=4;ee_et2=51;het2=4;
 [Lad, caso] = Calcular_Lreflexion(d, f, het1, ee_et1, het2, ee_et2, K, epsilon_r, sigma, sigma_ee, pol);
 Lb=Lbf+Lad+Latm; %Pérdidas básicas en CN
 
-Prx=Ptx- Lt +G -Lb +G - Lt; disp(['>> Prx = ', num2str(Prx), ' dBm']);
+%Le quitamos 3 dB a la potencia recibida, ya que la antena está desapuntada 0.35º respecto a la máxima radiación de la antena transmisora
+Prx=Ptx- Lt +G -Lb +G -3 - Lt; disp(['>> Prx = ', num2str(Prx), ' dBm']);
 
 
 %Determinar el MD del mecanismo de protección frente a desvanecimientos del apartado a
@@ -20,4 +21,4 @@ Prx=Ptx- Lt +G -Lb +G - Lt; disp(['>> Prx = ', num2str(Prx), ' dBm']);
 MD=Prx-Prx_min; disp(['>> MD = ', num2str(MD), ' dB']);
 
 %Determinar la intensidad de la lluvia superada en el 0.01% y porcentaje de lluvia anual medio 
-[Rp,P0,Rp_m,MT,T] = itur_p0837_7_annex1(0.01,37.5990,24.9057,1);
+[Rp,P0,Rp_m,~,~] = itur_p0837_7_annex1(0.01,37.5990,24.9057,0);

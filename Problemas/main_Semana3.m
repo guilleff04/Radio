@@ -24,8 +24,14 @@ disp('SLL=0+53=53 dB');
 disp('FBR=0+68=68 dB');
 disp('XPD=0+30=30 dB');
 
-%Apartado c) Determinar Erx3 por la señal transmitida por E1
+%Apartado c) Determinar Erx3 por la señal transmitida por E1 
+%REVISAR APARTADO C, ESTA MAL LA E3
 det1et3=sqrt(10e3^2+11.9e3^2); disp(['det1et3: ' num2str(det1et3) ' m']);
 Desapuntamiento=atan(10/11.9); disp(['Desapuntamiento: ' num2str(Desapuntamiento*180/pi) '°']);
-PIRE2=Ptx1-30-Lt+Gmax-53; disp(['PIRE2: ' num2str(PIRE2) ' dBm']);
-E3=PIRE2-20*log10(det1et3*10^(-3))+104.8; disp(['E3: ' num2str(E3) ' dBuV/m']);
+PIRE2=Ptx1-30-Lt+Gmax-54; disp(['PIRE2: ' num2str(PIRE2) ' dBm']);
+E3=PIRE2-20*log10(det1et3)+10*log10(120*pi)-Lad; disp(['E3: ' num2str(E3) ' dBu/m']);
+%pire2=10^(PIRE2/10); 
+%lad=10^(Lad/10);
+%e3=sqrt(120*pi*pire2/(4*pi*det1et3^2*lad))
+%E3=20*log10(e3*1e6); disp(['E3: ' num2str(E3) ' dBu/m']);
+

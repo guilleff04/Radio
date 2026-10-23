@@ -8,7 +8,7 @@ function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, h1, latit
 %   k, alpha    : Parámetros UIT-R P.838 de frecuencia y polarización.
 %   q           : Porcentaje de tiempo de indisponibilidad (%).
 %   theta_deg   : Elevación de la estación terrena en grados.
-%   h1          : Altura de la estación terrena respecto al nivel del mar (metros).
+%   h1          : Altura de la estación terrena respecto al nivel del mar (metros)+ altura de la antena (m).
 %   latitud_deg : Latitud de la estación terrena en grados.
 %   h0_km       : Altura media anual de la isoterma de 0ºC en km.
 %

@@ -60,7 +60,7 @@ function q = q_espacial(f_Hz, R001, k, alpha, Fq, theta_deg, h1, latitud_deg, h0
     % 2. Polinomio de segundo grado: A*x^2 + B*x + C = 0
     A = 0.033;
     B = 0.655 + 0.1520 - 0.045 * log(F001);
-    C = log(Fq) + 3.0163 + 1.2072 * log(F001);
+    C = log(Fq) + 3.0163 - 1.2072 * log(F001);
     
     % 3. Resolver usando roots
     soluciones_x = roots([A, B, C]);

@@ -19,7 +19,7 @@ function [U_total, U_equipos] = calidad_disponibilidad(MTTR, MTBF, q)
 
     % 2. Cálculo de la indisponibilidad individual y por equipos
     % Fórmula: U_eq = (MTTR * 100) / (MTBF + MTTR) para cada equipo
-    U_eq = (MTTR .* 100) ./ (MTBF + MTTR); 
+    U_eq =  (MTTR .* 100) ./ (MTBF + MTTR); 
     
     % Sumamos las indisponibilidades de los N equipos
     U_equipos = sum(U_eq); 

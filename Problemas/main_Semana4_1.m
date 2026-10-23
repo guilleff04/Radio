@@ -14,7 +14,7 @@ ee=[317 289 311];%Altura de los obstáculos en metros
 Lad = Calcular_Ldifraccion(d1, ee_et1, ee_et2, ee, d, f, het1, het2, K);
 Lb=Lbf + Latm + Lad; %Pérdidas básicas en CN
 disp(['>> Pérdidas básicas en CN (Lb) = ', num2str(Lb), ' dB']);
-Ptx_CAG = Prxmin + Lt - G + Lb+ MD - G +Lt; %Ptx en CN para un CAG
+Ptx_CAG = Prxmin + Lt - G + Lb - G +Lt; %Ptx en CN para un CAG
 disp(['>> Ptx en CN para un CAG = ', num2str(Ptx_CAG), ' dBm']);
 
 %Si se utliza un ATPC como mecanismo de proteccion frente a desvanecimientos, determina PIRE en CN y PIRE CMD

@@ -97,7 +97,7 @@ function [Lad, caso] = Calcular_Lreflexion(d, f, het1, ee_et1, het2, ee_et2, K, 
         
         % Evaluación robusta de F(X)
         if X >= 1.6
-            FX = 11 + 10*log10(X) - 17.6 * X;
+            FX = 11 + log10(X) - 17.6 * X;
         else
             FX = -20 * log10(X) - 5.6488 * (X^1.425);
         end
@@ -170,11 +170,11 @@ function [Lad, caso] = Calcular_Lreflexion(d, f, het1, ee_et1, het2, ee_et2, K, 
     
     % Función auxiliar para evaluar G(Y)
     function GY_val = calcular_GY(beta, Y)
-        if beta * Y > 2
+       if beta * Y > 2
             GY_val = 17.6 * sqrt(beta * Y - 1.1) - 5 * log10(beta * Y - 1.1) - 8;
         else
-            GY_val = 20 * log10(beta * Y + 0.1 * (beta * Y)^3);
+           GY_val = 20 * log10(beta * Y + 0.1 * (beta * Y)^3);
         end
 
-    end
+     end
 end
