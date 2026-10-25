@@ -22,11 +22,11 @@ l_mez=10^(L_mez/10);
 G_amp=18; % dB
 g_amp=10^(G_amp/10);
 
-MTTR=104; % h
+
 MTBF=880000; % h
 
-Ptx_CN=10; % dBm
-Ptx_CMD=20; % dBm
+Ptx_CN=3.5; % dBm
+Ptx_CMD=31.2; % dBm
 
 Rb=40e6; % bps
 M=16;
@@ -65,7 +65,7 @@ fprintf("F_q = %f dB \n", F_q);
 [R0_01,~,~,~,~] = itur_p0837_7_annex1(0.01,lat,lon,0);
 [F0_01, q1, q2]=Calcular_desv_inverso_terrenal(f, d, R0_01, k_g, alfa, F_q);
 
-U=0.003;
+U=0.07;
 U_eq = U-q1;
 fprintf("U_eq = %f %% \n", U_eq);
 MTTR=(U_eq*MTBF/200)/(1-U_eq/200);
