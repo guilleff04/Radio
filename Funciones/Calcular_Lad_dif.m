@@ -38,9 +38,9 @@ function [Lad_dif] = Calcular_Lad_dif(lambda, Rt, d, K, h_et1, ee_et1, h_et2, ee
     end
 
     %Resultados de la difracción
-    %TablaResultados = table(do1, eeo, m_et1et2, y, b, c, R1, v, est, 'VariableNames', {'do1(m)', 'eeo(m)', 'met1et2', 'y', 'b', 'c', 'R1', 'v', 'Estado'});
+    TablaResultados = table(do1, eeo, m_et1et2, y, b, c, R1, v, est, 'VariableNames', {'do1(m)', 'eeo(m)', 'met1et2', 'y', 'b', 'c', 'R1', 'v', 'Estado'});
 
-    %disp(TablaResultados);
+    disp(TablaResultados);
 
 
     if (Uni == 1)

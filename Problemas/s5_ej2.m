@@ -26,7 +26,7 @@ h_r=2.46; % km
 k_g = 0.1032;
 alfa = 1.0447;
 h_nm = (h+ee)*10^(-3);
-[F0_01, F_q]=Calcular_desvanecimiento_espacial(f, K, Rt, R0_01, k_g, alfa, h_r, h_nm, theta, lat, q)
+[~, F_q]=Calcular_desvanecimiento_espacial(f, K, Rt, R0_01, k_g, alfa, h_r, h_nm, theta, lat, q)
 
 MD = F_q;
 fprintf("MD = %d dB\n", MD);

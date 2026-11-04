@@ -24,16 +24,18 @@ Lad_dif = Calcular_Lad_dif(lambda, Rt, d, K, h_et1, ee_et1, h_et2, ee_et2, do1, 
 Lb = Lbf + Latm + Lad_dif;
 
 
-e_o = 1;
+e_o = 10^(70/20); % uV
+fprintf("e_o= %d uV\n", e_o);
 e_r = e_o/sqrt(10^((Lb-Lbf)/10));
-pot_phi = (e_r^2)/(120*pi);
-fprintf("Phi_W = %d dB[W/m2].\n", (10*log(pot_phi)));   %2.989e-9
+fprintf("e_r= %f uV\n", e_r);
+pot_phi = ((e_r/10^6)^2)/(120*pi);
+fprintf("Phi_W = %d W/m2.\n", pot_phi);   %2.989e-9
 
 S_ef = lambda^2*(10^(G/10))/(4*pi);
-fprintf("S_ef = %d m2.\n", S_ef);   
+fprintf("S_ef = %f m2.\n", S_ef);   
 
 prx = pot_phi*S_ef/(10^(Lt/10));
-fprintf("Prx = %d dBW.\n", (10*log(prx)));  %-75.1945 dBm o -115.1945 dBW
+fprintf("Prx = %d W.\n", prx);  %-75.1945 dBm o -115.1945 dBW
 
 %El campo recibido en espacio libre no es el E_et2, es un E_o, por lo que
 %si que hay que tener en cuenta las perdidas
