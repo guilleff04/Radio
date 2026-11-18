@@ -41,10 +41,10 @@ Lt=1; % dB
 lt=10^(Lt/10);
 T_t=To*(lt-1);
 
-Rb=155e6; % bps
+Rb_info=155e6; % bps
 M=64;
+Rb=Rb_info*7/5; % bps
 b_n=Rb/log2(M);
-Rb_info=Rb*5/7; % bps
 TH=-98; % dBm
 
 

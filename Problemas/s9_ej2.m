@@ -91,7 +91,7 @@ Ltrp=10*log10(1/etha);
 Lrp=-Grp+Ltrp-Grp;
 Lb_Et3=Lbf(2)+Latm(2)+Lbf(3)+Latm(3)+Lrp; % dB
 G_CAG=MD;
-PIRE=TH_dem-(-Lb_Et3+G_max-Lt+G_CAG); % dBm
+PIRE=TH_dem-(-Lb_Et3+G_max-Lt); % dBm
 
 fprintf("-------------------------------------------------\n");
 fprintf("--- Apartado a) ---\n");
