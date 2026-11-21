@@ -1,23 +1,62 @@
-Coordenadas Villena:
- 38°38'20.87"N
- - 0°51'6.98"E
-
 Coordenadas Alicante:
- 38°20'56.64"N
- - 0°39'7.87"E
+  lat_et1grados=38; 
+  lat_et1minutos=20; 
+  lat_et1segundos=56.64; 
+
+  lon_et1grados=-0; 
+  lon_et1minutos=-39; 
+  lon_et1segundos=-7.87; 
 
 Coordenadas E1:
- 38°21'51.24"N
- -0°40'41.54"E
+  lat_et2grados=38; 
+  lat_et2minutos=21; 
+  lat_et2segundos=54.7; 
+
+  lon_et2grados=-0; 
+  lon_et2minutos=-40; 
+  lon_et2segundos=-40.43; 
 
 Coordenadas E2:
- 38°22'50.45"N
- -0°44'35.99"E
+  lat_et1grados=38; 
+  lat_et1minutos=22; 
+  lat_et1segundos=58.84; 
+
+  lon_et1grados=-0; 
+  lon_et1minutos=-44;   
+  lon_et1segundos=-38.59; 
 
 Coordenadas E3:
- 38°25'22.53"N
- -0°47'44.82"E
+  lat_et2grados=38; 
+  lat_et2minutos=25; 
+  lat_et2segundos=22.91; 
+
+  lon_et2grados=-0; 
+  lon_et2minutos=-47; 
+  lon_et2segundos=-49.56; 
 
 Coordenadas E4:
-  38°35'2.00"N
- -0°49'18.33"E
+  lat_et1grados=38; 
+  lat_et1minutos=35; 
+  lat_et1segundos=13.9; 
+
+  lon_et1grados=-0; 
+  lon_et1minutos=-49; 
+  lon_et1segundos=-20.95;
+
+Coordenadas E5:
+  lat_et1grados=38; 
+  lat_et1minutos=37; 
+  lat_et1segundos=50.55; 
+
+  lon_et1grados=-0; 
+  lon_et1minutos=-52; 
+  lon_et1segundos=-17.36; 
+
+Coordenadas Villena:
+  lat_et2grados=38; 
+  lat_et2minutos=38; 
+  lat_et2segundos=20.87; 
+
+  lon_et2grados=-0; 
+  lon_et2minutos=-51; 
+  lon_et2segundos=-6.98; 
