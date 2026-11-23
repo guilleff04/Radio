@@ -1,4 +1,5 @@
-clc;clear all;
+%Tierra Esférica con despejamiento negativo (c < 0) , gráficas y Campo en ET3
+clc;clear;
 
 %datos E1-E2
 det1et2=21e3;het1=6;ee_et1=8;het2=3;ee_et2=10;Ptx1=8;%dBm
@@ -9,32 +10,33 @@ f=13e9;%Hz
 Gmax=27;%dB
 Lt=0.9;%dB
 pol='V';
-K=4/3;
 
-%Apartado a) Determinar la Prx1
+
+%Determinar la Prx1
+
 [Lbf1, Latm1] = Calcular_Lb_std(det1et2, f);
-[Lad, caso] = Calcular_Lreflexion(det1et2, f, het1, ee_et1, het2, ee_et2, K, 0, 0, 0, pol);
-PIRE=Ptx1 -Lt + Gmax; disp(['PIRE1: ' num2str(PIRE) ' dBm']);
-Lad=Lad+Latm1;disp(['Lad=Lad+Latm1= ' num2str(Lad) ' dB']);
-Prx1=PIRE-Lbf1-Lad+Gmax-Lt;disp(['Prx1: ' num2str(Prx1) ' dBm']);
+[Ldif1, caso] = Calcular_Lreflexion(det1et2, f, het1, ee_et1, het2, ee_et2, 4/3, 0, 0, 0, pol);
+Lad1=Latm1+Ldif1;%dB
+
+Prx1=Ptx1 -Lt + Gmax-Lbf1-Lad1+Gmax-Lt;%dBm
 
 %apartado b)
+disp('Apartado b:');
 disp('Ancho del Haz a 3 dB: 2°');
 disp('SLL=0+53=53 dB');
 disp('FBR=0+68=68 dB');
 disp('XPD=0+30=30 dB');
 
-%Apartado c) Determinar Erx3 por la señal transmitida por E1 
-%REVISAR APARTADO C, ESTA MAL LA E3
-det1et3=sqrt(10e3^2+11.9e3^2); disp(['det1et3: ' num2str(det1et3) ' m']);
-Desapuntamiento=atan(10/11.9); disp(['Desapuntamiento: ' num2str(Desapuntamiento*180/pi) '°']);
-PIRE2=Ptx1-30-Lt+Gmax-54; disp(['PIRE2: ' num2str(PIRE2) ' dBW']);
+%Determinar Erx3 por la señal transmitida por E1 , NO hay pérdidas por difracción
 
-%E3=PIRE2-10*log10(det1et3)+10*log10(120*pi)-Lad; disp(['E3: ' num2str(E3) ' dBV/m']);
+det1et3=sqrt(10e3^2+11.9e3^2);%m
+Desapuntamiento=atand(10/11.9);% º
+PIRE=Ptx1-30-Lt+Gmax-54; %dBW
+
 [Lbf2, Latm2] = Calcular_Lb_std(det1et3, f);
-pire2=10^(PIRE2/10); 
-latm=10^(Latm2/10);
-e3=sqrt(120*pi*pire2/(4*pi*det1et3^2*latm));
-e3_uV=e3*10^6
-E3=20*log10(e3_uV); disp(['E3: ' num2str(E3) ' dBu/m']);
+Lad2=Latm2;%No sumamos Ldif
+
+FLUJO=PIRE-20*log10(det1et3)-10*log10(4*pi)-Lad2;
+E3=FLUJO+120+10*log10(120*pi);%dBu
+
 

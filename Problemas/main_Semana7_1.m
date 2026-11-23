@@ -1,73 +1,66 @@
-%Despolarizacion con lluvia terrenal
-clear all;clc;
+% ATPC como mecanismo de proteccion, sacar Teq a partir de TH
+clear ;clc;
 %Datos: No hay perdidas ni por difraccion ni por reflexion
 
-% --- Variables del entorno y sistema ---
-f_Hz = 28.5e9;        % Frecuencia (Hz)
-d_m = 21e3;           % Distancia (m)
+f = 28.5e9; % Hz
+d = 21e3;   % Distancia (m)
+lat=47.487542;lon=19.003292;
 
-% --- Variables de transmisión y antenas ---
-Ptx_max = 31.2;       % Potencia máxima del ATPC en tempestad (dBm)
-G1 = 42.8;            % Ganancia antena 1 nominal (dBi)
+Ptx_CMD = 31.2;       % Potencia máxima del ATPC en CMD (dBm)
+Ptx_CN=3.5;            %Potencia mínima del ATPC en CN (dBm)  
+Gmax = 42.8;          % dBm
 atenuacion_4deg = 22; % Atenuación de la antena 2 (desviada 4º)
-G2 = G1 - atenuacion_4deg; 
-Lt = 1;               % Pérdidas en terminales (dB)
+G2 = Gmax - atenuacion_4deg;
 
 
-% --- Variables de los componentes del receptor ---
-G_LNA = 15;           % Ganancia LNA (dB)[cite: 98]
-F_LNA = 5;            % Figura de ruido LNA (dB)[cite: 98]
-L_mezclador = 8;      % Pérdidas del mezclador (= Figura de ruido) (dB)[cite: 98]
-
-% --- Variables de la señal ---
-Rb = 40e6;            % Régimen binario (bps)[cite: 98]
-M = 16;               % 16QAM (4 bits/símbolo)
-roll_off = 0.4;       
-CNR_ideal = 11;       % CNR ideal (dB)[cite: 98]
-degradacion = 1.5;    % Degradación del filtro (dB)[cite: 98]
-
-%% 1) Figura de ruido máxima del amplificador
-% Llamada a tu función para Lbf (ignoramos Latm según enunciado)
-[Lbf, Latm] = Calcular_Lb_std(d_m, f_Hz);
-Lb=Lbf+Latm;
-% Balance de enlace para obtener la potencia recibida en el peor caso
-MD=Ptx_max-3.5;
-PrxCN = Ptx_max - Lt + G1 - Lb - MD + G2 - Lt; 
-
-% Ancho de banda y ruido térmico
-B = (Rb / log2(M)) ;%* (1 + roll_off)
-Nth = -174 + 10*log10(B);
-CNR_req = CNR_ideal + degradacion;
-
-% Umbral de sensibilidad 
-TH = PrxCN;
-
-% Figura de Ruido Equivalente total (Feq) en dB
-Feq_dB = TH - Nth - CNR_req;
-
-% Conversión a veces para la fórmula de Friis
-f_eq = 10^(Feq_dB / 10);
-f_LNA = 10^(F_LNA / 10);
+Lt = 1;               % dB
+lt=10^(Lt/10);
+G_LNA = 15;
 g_LNA = 10^(G_LNA / 10);
-f_mezclador = 10^(L_mezclador / 10); 
-g_mezclador = 10^(-L_mezclador / 10); 
+F_LNA = 5;
+f_LNA = 10^(F_LNA / 10);
+L_mezclador = 8;
+l_mezclador=10^(L_mezclador / 10);
+G_amp=18;
+g_amp=10^(G_amp/10);
 
-% Friis: Despeje de la figura de ruido del amplificador (tercer elemento)
-f_amp = (f_eq - f_LNA - (f_mezclador - 1)/g_LNA) * (g_LNA * g_mezclador) + 1;
-F_amp_dB = 10*log10(f_amp);
+Rb = 40e6;            % Régimen binario (bps)
+M = 16;               % 16QAM
+Bn=Rb/log2(16);       %Ancho de banda del filtro (Hz)
+CNR_ideal = 11;       % CNR ideal (dB)
+degradacion = 1.5;    % Degradación del filtro (dB)
+CNR_real=CNR_ideal+degradacion;
 
-disp('--- RESULTADOS EJERCICIO 1 ---');
-fprintf('Potencia Recibida (Prx)     : %.2f dBm\n', PrxCN);
-fprintf('Figura de ruido global (Feq): %.2f dB\n', Feq_dB);
-fprintf('Figura de ruido Amplif. (F) : %.2f dB\n', F_amp_dB);
+% 1) Figura de ruido máxima del amplificador
 
-%% 2) MTTR máximo
+[Lbf, Latm] = Calcular_Lb_std(d, f);
+Lb=Lbf+Latm;
+
+MD=Ptx_CMD-Ptx_CN; %dB
+PrxCN = Ptx_CMD - Lt + Gmax - Lb - MD + G2 - Lt; %dBm
+TH = PrxCN-30; % Umbral de sensibilidad dBW
+
+To=290; %K
+K_ruido=1.38e-23;
+N=TH-CNR_real; %Ruido en B: N_B=10*log10(K*Teq*Bn)
+Teq=10^(N/10)/(K_ruido*Bn);
+Tt=To*(lt-1);
+TLNA=To*(f_LNA-1);
+Tmez=To*(l_mezclador-1);
+Tamp = (Teq - To/lt - Tt/lt - TLNA - Tmez/g_LNA) * (g_LNA / l_mezclador);
+f_amp = 1+(Tamp / To);
+F_amp=10*log10(f_amp); %dB
+
+% Tamp=To*(f_amp-1);
+% Teq=To/lt+Tt/lt+TLNA+Tmez/g_LNA+Tamp*l_mezclador/g_LNA; %K
+
+% 2) MTTR máximo
 MTBF = 880000; % (horas)
-U_total_eq = 0.07; % Indisponibilidad total deseada 
+U_total = 0.07; % Indisponibilidad total deseada
 
-% Enlace con 2 terminales (se divide el objetivo a la mitad por equipo)
-U_eq_individual = U_total_eq / 2; 
-
-% Despeje de la fórmula de disponibilidad individual
-MTTR_max = (U_eq_individual * MTBF) / (100 - U_eq_individual);
-fprintf('MTTR máximo de los equipos  : %.2f horas\n\n', MTTR_max);
+[Rp,~,~,~,~] = itur_p0837_7_annex1(0.01,lat,lon,0);
+K=0.2137; alpha=0.9629;
+q = q_terrenal(f, d, Rp, K, alpha, MD);
+Ueq=U_total-q;
+%U_eq =  2*(MTTR * 100) / (MTBF + MTTR);
+MTTR = (Ueq * MTBF) / (200 - Ueq);

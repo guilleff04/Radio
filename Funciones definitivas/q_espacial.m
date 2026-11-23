@@ -1,9 +1,9 @@
-function q = q_espacial(f_Hz, R001, k, alpha, Fq, theta_deg, h1, latitud_deg, h0_km)
-% Q_LLUVIA_ESPACIAL Calcula el porcentaje de tiempo (q) de indisponibilidad
+function q = q_espacial(f, R001, k, alpha, Fq, theta_deg, h1, latitud_deg, h0_km)
+% q_espacial Calcula el porcentaje de tiempo (q) de indisponibilidad
 % por lluvia dado un desvanecimiento (Fq) para un radioenlace espacial.
 %
 % ENTRADAS:
-%   f_Hz        : Frecuencia de trabajo en Hz.
+%   f        : Frecuencia de trabajo en Hz.
 %   R001        : Intensidad de lluvia superada el 0.01% del tiempo (mm/h).
 %   k, alpha    : Parámetros UIT-R P.838.
 %   Fq          : Desvanecimiento o margen dinámico por lluvia en dB.
@@ -16,7 +16,7 @@ function q = q_espacial(f_Hz, R001, k, alpha, Fq, theta_deg, h1, latitud_deg, h0
 %   q           : Porcentaje de indisponibilidad (%).
 
     % Conversiones
-    f_GHz = f_Hz / 1e9;
+    f_GHz = f / 1e9;
     h1 = h1 / 1000; % a km
 
     % 1. Calcular F0.01
@@ -69,10 +69,4 @@ function q = q_espacial(f_Hz, R001, k, alpha, Fq, theta_deg, h1, latitud_deg, h0
     % Se toma el máximo de las soluciones devueltas por roots
     q = max(exp(soluciones_x));
 
-    % Mostrar resultados
-    fprintf('\n--- INDISPONIBILIDAD POR LLUVIA (ESPACIAL) ---\n');
-    fprintf('Desvanecimiento (Fq)       : %.2f dB\n', Fq);
-    fprintf('Desvanecimiento 0.01%%      : %.2f dB\n', F001);
-    fprintf('Porcentaje de tiempo (q)   : %.6f %%\n', q);
-    fprintf('----------------------------------------------\n');
 end

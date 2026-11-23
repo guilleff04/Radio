@@ -1,4 +1,4 @@
-function Fq = desv_lluvia_terrenal(f_Hz, d_m, R001, k, alpha, q)
+function Fq = desv_lluvia_terrenal(f, d, R001, k, alpha, q)
 % DESV_LLUVIA_TERRENAL Calcula el desvanecimiento por lluvia para el q% del tiempo
 % en un radioenlace terrenal punto a punto.
 %
@@ -13,8 +13,8 @@ function Fq = desv_lluvia_terrenal(f_Hz, d_m, R001, k, alpha, q)
 %   Fq      : Desvanecimiento por lluvia en dB.
 
     % Conversiones
-    f_GHz = f_Hz / 1e9;
-    d_km = d_m / 1000;
+    f_GHz = f / 1e9;
+    d_km = d / 1000;
 
     % Atenuación específica (gamma_R)
     gamma_R = k * (R001 ^ alpha);
@@ -39,10 +39,4 @@ function Fq = desv_lluvia_terrenal(f_Hz, d_m, R001, k, alpha, q)
     
     Fq = F001 * C1 * q^(-(C2 + C3 * log10(q)));
 
-    % Mostrar resultados
-    fprintf('\n--- DESVANECIMIENTO POR LLUVIA (TERRENAL) ---\n');
-    fprintf('Distancia efectiva (d_eff) : %.4f km\n', d_eff);
-    fprintf('Desvanecimiento 0.01%%      : %.3f dB\n', F001);
-    fprintf('Desvanecimiento %.3f%%     : %.3f dB\n', q, Fq);
-    fprintf('---------------------------------------------\n');
 end

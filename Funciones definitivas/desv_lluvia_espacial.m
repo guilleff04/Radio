@@ -1,4 +1,4 @@
-function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, h1, latitud_deg, h0_km)
+function Fq = desv_lluvia_espacial(f, R001, k, alpha, q, theta_deg, h1, latitud_deg, h0_km)
 % DESV_LLUVIA_ESPACIAL Calcula el desvanecimiento por lluvia para el q% del tiempo
 % en un radioenlace espacial (Tierra-Satélite).
 %
@@ -14,9 +14,9 @@ function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, h1, latit
 %
 % SALIDA:
 %   Fq          : Desvanecimiento por lluvia en dB.
-
+%   F001        : Desvanecimiento por lluvia para q=0.01% en dB
     % Conversiones
-    f_GHz = f_Hz / 1e9;
+    f_GHz = f / 1e9;
     eet1 = h1 / 1000; % a km
 
     % Atenuación específica
@@ -73,11 +73,4 @@ function Fq = desv_lluvia_espacial(f_Hz, R001, k, alpha, q, theta_deg, h1, latit
     exponente = -(0.655 + 0.033 * log(q) - 0.045 * log(F001) - beta * (1 - q) * sind(theta_deg));
     Fq = F001 * (q / 0.01)^exponente;
 
-    % Mostrar resultados
-    fprintf('\n--- DESVANECIMIENTO POR LLUVIA (ESPACIAL) ---\n');
-    fprintf('Altura de la lluvia (hR)   : %.4f km\n', hR);
-    fprintf('Distancia efectiva (d_eff) : %.4f km\n', d_eff);
-    fprintf('Desvanecimiento 0.01%%      : %.3f dB\n', F001);
-    fprintf('Desvanecimiento %.3f%%     : %.3f dB\n', q, Fq);
-    fprintf('---------------------------------------------\n');
 end

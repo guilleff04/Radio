@@ -1,5 +1,5 @@
-function q = q_terrenal(f_Hz, d_m, R001, k, alpha, Fq)
-% Q_LLUVIA_TERRENAL Calcula el porcentaje de tiempo (q) de indisponibilidad
+function q = q_terrenal(f, d, R001, k, alpha, Fq)
+% q_terrenal Calcula el porcentaje de tiempo (q) de indisponibilidad
 % por lluvia dado un desvanecimiento (Fq) para un radioenlace terrenal.
 %
 % ENTRADAS:
@@ -13,8 +13,8 @@ function q = q_terrenal(f_Hz, d_m, R001, k, alpha, Fq)
 %   q       : Porcentaje de indisponibilidad (%).
 
     % Conversiones
-    f_GHz = f_Hz / 1e9;
-    d_km = d_m / 1000;
+    f_GHz = f / 1e9;
+    d_km = d / 1000;
 
     % 1. Calcular F0.01
     gamma_R = k * (R001 ^ alpha);
@@ -45,8 +45,4 @@ function q = q_terrenal(f_Hz, d_m, R001, k, alpha, Fq)
     % Se toma el máximo de las soluciones devueltas por roots
     q = 10^(max(soluciones_x));
 
-    % Mostrar resultados
-    fprintf('\n--- INDISPONIBILIDAD POR LLUVIA (TERRENAL) ---\n');
-    fprintf('Porcentaje de tiempo (q)   : %.6f %%\n', q);
-    fprintf('----------------------------------------------\n');
 end

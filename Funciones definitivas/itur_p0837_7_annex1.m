@@ -19,7 +19,7 @@ function [Rp,P0,Rp_m,MT,T] = itur_p0837_7_annex1(p,lat,lon,bool_plot,model_maps)
 %   p0      = percentage probability of rain in an average year (%)
 %   Rp_m    = rainfall rate exceeded for p% of an average month for all months  (mm/h) (12xlength(p))
 %   MT      = monthly rain amount from the maps (mm)
-%   T       = monthly ground temperature from the maps (°C)
+%   T       = monthly ground temperature from the maps (ï¿½C)
 %
 % Note :
 %   No
@@ -158,7 +158,7 @@ if bool_plot
     subplot(1,2,2)
     set(gca,'fontsize',24)
     plot([1:12],T_ii,'r-o'); grid on
-    xlabel('Months'); ylabel('Temperature (°C)'); xlim([0 13])
+    xlabel('Months'); ylabel('Temperature (ï¿½C)'); xlim([0 13])
 
     color_plot = {'k','k--','k-.','g','g--','g-.','r','r--','r-.','b','b--','b-.'};
     h=figure('Position',[0 0 1200 800],'PaperPositionMode','auto');
