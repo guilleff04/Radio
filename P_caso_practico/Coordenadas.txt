@@ -1,0 +1,35 @@
+Coordenadas Alicante:
+  lat_et1grados=38; 
+  lat_et1minutos=20; 
+  lat_et1segundos=56.64; 
+
+  lon_et1grados=-0; 
+  lon_et1minutos=-39; 
+  lon_et1segundos=-7.87; 
+
+Coordenadas RA1:
+  lat_et1grados=38; 
+  lat_et1minutos=26; 
+  lat_et1segundos=56.83; 
+
+  lon_et1grados=-0; 
+  lon_et1minutos=-43; 
+  lon_et1segundos=-35.63; 
+
+Coordenadas RA2:
+  lat_et1grados=38; 
+  lat_et1minutos=32; 
+  lat_et1segundos=18.25; 
+
+  lon_et1grados=-0; 
+  lon_et1minutos=-51; 
+  lon_et1segundos=-8.48;
+
+Coordenadas Villena:
+  lat_et2grados=38; 
+  lat_et2minutos=38; 
+  lat_et2segundos=20.87; 
+
+  lon_et2grados=-0; 
+  lon_et2minutos=-51; 
+  lon_et2segundos=-6.98; 
