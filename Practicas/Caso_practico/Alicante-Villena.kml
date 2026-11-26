@@ -1,158 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
 <Document>
-	<name>Alicante-Villena.kml</name>
+	<name>PROY_RYR_2526_ALICANTE.kml</name>
 	<open>1</open>
 	<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1327"></atom:link>
-	<StyleMap id="inline">
+	<Style id="inline">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+	</Style>
+	<StyleMap id="inline0">
 		<Pair>
 			<key>normal</key>
-			<styleUrl>#inline1</styleUrl>
+			<styleUrl>#inline2</styleUrl>
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#inline4</styleUrl>
+			<styleUrl>#inline11</styleUrl>
 		</Pair>
 	</StyleMap>
-	<Style id="inline0">
-		<LineStyle>
-			<color>ff0000ff</color>
-			<width>2</width>
-		</LineStyle>
-	</Style>
-	<Style id="inline1">
-		<LineStyle>
-			<color>ff0000ff</color>
-			<width>2</width>
-		</LineStyle>
-	</Style>
+	<StyleMap id="inline1">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#inline8</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#inline</styleUrl>
+		</Pair>
+	</StyleMap>
 	<Style id="inline2">
 		<LineStyle>
 			<color>ff0000ff</color>
 			<width>2</width>
 		</LineStyle>
 	</Style>
-	<StyleMap id="inline3">
+	<Style id="inline3">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+	</Style>
+	<StyleMap id="inline4">
 		<Pair>
 			<key>normal</key>
-			<styleUrl>#inline0</styleUrl>
+			<styleUrl>#inline3</styleUrl>
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#inline2</styleUrl>
+			<styleUrl>#inline9</styleUrl>
 		</Pair>
 	</StyleMap>
-	<Style id="inline4">
-		<LineStyle>
-			<color>ff0000ff</color>
-			<width>2</width>
-		</LineStyle>
-	</Style>
-	<StyleMap id="inline00">
+	<StyleMap id="inline5">
 		<Pair>
 			<key>normal</key>
-			<styleUrl>#inline17</styleUrl>
+			<styleUrl>#inline6</styleUrl>
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#inline10</styleUrl>
+			<styleUrl>#inline12</styleUrl>
 		</Pair>
 	</StyleMap>
-	<Style id="inline10">
+	<Style id="inline6">
 		<LineStyle>
 			<color>ff0000ff</color>
 			<width>2</width>
 		</LineStyle>
 	</Style>
-	<Style id="inline17">
+	<Style id="inline7">
 		<LineStyle>
 			<color>ff0000ff</color>
 			<width>2</width>
 		</LineStyle>
 	</Style>
-	<Style id="inline170">
+	<Style id="inline8">
 		<LineStyle>
 			<color>ff0000ff</color>
 			<width>2</width>
 		</LineStyle>
 	</Style>
-	<StyleMap id="inline18">
+	<Style id="inline9">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2</width>
+		</LineStyle>
+	</Style>
+	<StyleMap id="inline10">
 		<Pair>
 			<key>normal</key>
-			<styleUrl>#inline31</styleUrl>
+			<styleUrl>#inline7</styleUrl>
 		</Pair>
 		<Pair>
 			<key>highlight</key>
-			<styleUrl>#inline20</styleUrl>
+			<styleUrl>#inline13</styleUrl>
 		</Pair>
 	</StyleMap>
-	<Style id="inline20">
+	<Style id="inline11">
 		<LineStyle>
 			<color>ff0000ff</color>
 			<width>2</width>
 		</LineStyle>
 	</Style>
-	<StyleMap id="inline21">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#inline26</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#inline170</styleUrl>
-		</Pair>
-	</StyleMap>
-	<Style id="inline23">
+	<Style id="inline12">
 		<LineStyle>
 			<color>ff0000ff</color>
 			<width>2</width>
 		</LineStyle>
 	</Style>
-	<Style id="inline25">
-		<LineStyle>
-			<color>ff0000ff</color>
-			<width>2</width>
-		</LineStyle>
-	</Style>
-	<Style id="inline26">
-		<LineStyle>
-			<color>ff0000ff</color>
-			<width>2</width>
-		</LineStyle>
-	</Style>
-	<StyleMap id="inline27">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#inline28</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#inline23</styleUrl>
-		</Pair>
-	</StyleMap>
-	<Style id="inline28">
-		<LineStyle>
-			<color>ff0000ff</color>
-			<width>2</width>
-		</LineStyle>
-	</Style>
-	<Style id="inline29">
-		<LineStyle>
-			<color>ff0000ff</color>
-			<width>2</width>
-		</LineStyle>
-	</Style>
-	<StyleMap id="inline30">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#inline29</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#inline25</styleUrl>
-		</Pair>
-	</StyleMap>
-	<Style id="inline31">
+	<Style id="inline13">
 		<LineStyle>
 			<color>ff0000ff</color>
 			<width>2</width>
@@ -165,27 +121,17 @@
 		</Pair>
 		<Pair>
 			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl0</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="m_ylw-pushpin0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin0</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
 			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
-		</Pair>
-	</StyleMap>
-	<StyleMap id="m_ylw-pushpin00">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#s_ylw-pushpin00</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#s_ylw-pushpin_hl00</styleUrl>
-		</Pair>
-	</StyleMap>
-	<StyleMap id="m_ylw-pushpin1">
-		<Pair>
-			<key>normal</key>
-			<styleUrl>#s_ylw-pushpin2</styleUrl>
-		</Pair>
-		<Pair>
-			<key>highlight</key>
-			<styleUrl>#s_ylw-pushpin_hl1</styleUrl>
 		</Pair>
 	</StyleMap>
 	<Style id="s_ylw-pushpin">
@@ -197,16 +143,7 @@
 			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
 	</Style>
-	<Style id="s_ylw-pushpin00">
-		<IconStyle>
-			<scale>1.1</scale>
-			<Icon>
-				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
-			</Icon>
-			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
-		</IconStyle>
-	</Style>
-	<Style id="s_ylw-pushpin2">
+	<Style id="s_ylw-pushpin0">
 		<IconStyle>
 			<scale>1.1</scale>
 			<Icon>
@@ -224,16 +161,7 @@
 			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
 		</IconStyle>
 	</Style>
-	<Style id="s_ylw-pushpin_hl00">
-		<IconStyle>
-			<scale>1.3</scale>
-			<Icon>
-				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
-			</Icon>
-			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
-		</IconStyle>
-	</Style>
-	<Style id="s_ylw-pushpin_hl1">
+	<Style id="s_ylw-pushpin_hl0">
 		<IconStyle>
 			<scale>1.3</scale>
 			<Icon>
@@ -246,34 +174,6 @@
 		<name>proy ryr 2526 alicante</name>
 		<open>1</open>
 		<Placemark>
-			<name>ALicante-Villena</name>
-			<open>1</open>
-			<styleUrl>#inline00</styleUrl>
-			<LineString>
-				<tessellate>1</tessellate>
-				<coordinates>
-					-0.8518869323321576,38.63908073322963,770.4148609488092 -0.6522196696793714,38.34891251618807,224.1345106487719 
-				</coordinates>
-			</LineString>
-		</Placemark>
-		<Placemark>
-			<name>VILLENA</name>
-			<LookAt>
-				<longitude>-3.999999999999546</longitude>
-				<latitude>40.00000000000001</latitude>
-				<altitude>0</altitude>
-				<heading>3.025502640742171e-13</heading>
-				<tilt>0</tilt>
-				<range>11001000</range>
-				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
-			</LookAt>
-			<styleUrl>#m_ylw-pushpin00</styleUrl>
-			<Point>
-				<gx:drawOrder>1</gx:drawOrder>
-				<coordinates>-0.8519388888888889,38.63913055555555,0</coordinates>
-			</Point>
-		</Placemark>
-		<Placemark>
 			<name>ONTENIENTE</name>
 			<LookAt>
 				<longitude>-0.6521854326653176</longitude>
@@ -284,7 +184,7 @@
 				<range>127953.6157085275</range>
 				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 			</LookAt>
-			<styleUrl>#m_ylw-pushpin00</styleUrl>
+			<styleUrl>#m_ylw-pushpin0</styleUrl>
 			<Point>
 				<gx:drawOrder>1</gx:drawOrder>
 				<coordinates>-0.68145,38.84838888888889,0</coordinates>
@@ -301,11 +201,21 @@
 				<range>127953.6157085275</range>
 				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 			</LookAt>
-			<styleUrl>#m_ylw-pushpin00</styleUrl>
+			<styleUrl>#m_ylw-pushpin0</styleUrl>
 			<Point>
 				<gx:drawOrder>1</gx:drawOrder>
 				<coordinates>-0.4475472222222223,38.74571388888889,0</coordinates>
 			</Point>
+		</Placemark>
+		<Placemark>
+			<name>Alicante-Villena</name>
+			<styleUrl>#inline0</styleUrl>
+			<LineString>
+				<tessellate>1</tessellate>
+				<coordinates>
+					-0.8519394439629213,38.63912982749433,771.18421346891 -0.6521865709640529,38.34906467784603,225.8108463162379 
+				</coordinates>
+			</LineString>
 		</Placemark>
 		<Placemark>
 			<name>ALICANTE</name>
@@ -318,160 +228,119 @@
 				<range>127953.6157085275</range>
 				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 			</LookAt>
-			<styleUrl>#m_ylw-pushpin00</styleUrl>
+			<styleUrl>#m_ylw-pushpin0</styleUrl>
 			<Point>
 				<gx:drawOrder>1</gx:drawOrder>
 				<coordinates>-0.6521854326653875,38.34906666666667,0</coordinates>
 			</Point>
 		</Placemark>
-	</Folder>
-	<Folder>
-		<name>Zig-Zag</name>
-		<open>1</open>
 		<Placemark>
-			<name>Alicante-E1</name>
-			<styleUrl>#inline18</styleUrl>
+			<name>Alicante-RA1</name>
+			<styleUrl>#inline4</styleUrl>
 			<LineString>
 				<tessellate>1</tessellate>
 				<coordinates>
-					-0.6778969073488295,38.36519267165118,305.7429770505902 -0.6521860775050292,38.34906604512621,225.8121248782153 
+					-0.6521851199784712,38.34906469058922,225.8060104625119 -0.670865063572148,38.3728458688806,353.1306088831266 
 				</coordinates>
 			</LineString>
 		</Placemark>
 		<Placemark>
-			<name>E1</name>
+			<name>RA1</name>
 			<LookAt>
-				<longitude>-0.6782067691542837</longitude>
-				<latitude>38.36423259887481</latitude>
+				<longitude>-0.6695588031434041</longitude>
+				<latitude>38.37353954073113</latitude>
 				<altitude>0</altitude>
-				<heading>0.005195635942620509</heading>
-				<tilt>35.28681974925385</tilt>
-				<range>528.9921001496607</range>
-				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
-			</LookAt>
-			<styleUrl>#m_ylw-pushpin1</styleUrl>
-			<Point>
-				<gx:drawOrder>1</gx:drawOrder>
-				<coordinates>-0.6778960429736181,38.36519454824962,0</coordinates>
-			</Point>
-		</Placemark>
-		<Placemark>
-			<name>E1-E2</name>
-			<styleUrl>#inline27</styleUrl>
-			<LineString>
-				<tessellate>1</tessellate>
-				<coordinates>
-					-0.677898950518373,38.36519085785314,305.7258421855486 -0.7440520432029551,38.38301271111843,239.4086897846023 
-				</coordinates>
-			</LineString>
-		</Placemark>
-		<Placemark>
-			<name>E2</name>
-			<LookAt>
-				<longitude>-0.7433319096754653</longitude>
-				<latitude>38.38068048596956</latitude>
-				<altitude>0</altitude>
-				<heading>-0.01064258154693646</heading>
-				<tilt>35.49542714393913</tilt>
-				<range>1688.915480559967</range>
-				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
-			</LookAt>
-			<styleUrl>#m_ylw-pushpin1</styleUrl>
-			<Point>
-				<gx:drawOrder>1</gx:drawOrder>
-				<coordinates>-0.7440529083822234,38.38301182907402,0</coordinates>
-			</Point>
-		</Placemark>
-		<Placemark>
-			<name>E2-E3</name>
-			<styleUrl>#inline21</styleUrl>
-			<LineString>
-				<tessellate>1</tessellate>
-				<coordinates>
-					-0.744052418316965,38.38301210843888,239.4100614311918 -0.7970961436036739,38.42303242696861,361.090359266822 
-				</coordinates>
-			</LineString>
-		</Placemark>
-		<Placemark>
-			<name>E3</name>
-			<LookAt>
-				<longitude>-0.7957845983684376</longitude>
-				<latitude>38.422926099686</latitude>
-				<altitude>0</altitude>
-				<heading>-0.0101583581551283</heading>
-				<tilt>42.89145643342868</tilt>
-				<range>1089.613491475062</range>
-				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
-			</LookAt>
-			<styleUrl>#m_ylw-pushpin1</styleUrl>
-			<Point>
-				<gx:drawOrder>1</gx:drawOrder>
-				<coordinates>-0.7970986550950487,38.42303042938977,0</coordinates>
-			</Point>
-		</Placemark>
-		<Placemark>
-			<name>E3-E4</name>
-			<styleUrl>#inline30</styleUrl>
-			<LineString>
-				<tessellate>1</tessellate>
-				<coordinates>
-					-0.7970971689360729,38.42303262025841,361.1152053323917 -0.82246279595242,38.58723849994518,871.1859318032236 
-				</coordinates>
-			</LineString>
-		</Placemark>
-		<Placemark>
-			<name>E4</name>
-			<LookAt>
-				<longitude>-0.8224231602330334</longitude>
-				<latitude>38.5871297577728</latitude>
-				<altitude>0</altitude>
-				<heading>0.0162595637310443</heading>
-				<tilt>55.90335842944846</tilt>
-				<range>88.16658350737711</range>
+				<heading>0.01648931233169264</heading>
+				<tilt>54.3775914605713</tilt>
+				<range>668.3705295979178</range>
 				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 			</LookAt>
 			<styleUrl>#m_ylw-pushpin</styleUrl>
 			<Point>
 				<gx:drawOrder>1</gx:drawOrder>
-				<coordinates>-0.8224855154518118,38.58719516951946,0</coordinates>
+				<coordinates>-0.6708638888888888,38.37284444444445,0</coordinates>
 			</Point>
 		</Placemark>
 		<Placemark>
-			<name>E4-E5</name>
-			<styleUrl>#inline3</styleUrl>
+			<name>RA1-RP</name>
+			<styleUrl>#inline10</styleUrl>
 			<LineString>
 				<tessellate>1</tessellate>
 				<coordinates>
-					-0.8714854389503279,38.63070847615611,495.6149073787813 -0.8224643606162885,38.58723757429023,871.1187436270781 
+					-0.6708679302318576,38.37284800703322,352.9598613052041 -0.7970923313678568,38.42303160638257,360.9915482608446 
 				</coordinates>
 			</LineString>
 		</Placemark>
 		<Placemark>
-			<name>E5</name>
+			<name>RP</name>
 			<LookAt>
-				<longitude>-0.8711975834168484</longitude>
-				<latitude>38.63083441230687</latitude>
+				<longitude>-0.6715464308274054</longitude>
+				<latitude>38.37481657665757</latitude>
 				<altitude>0</altitude>
-				<heading>1.986705865831602</heading>
-				<tilt>25.02650094217014</tilt>
-				<range>794.4231797856428</range>
+				<heading>0.01525541146605781</heading>
+				<tilt>54.37784942121053</tilt>
+				<range>703.6989665404628</range>
 				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
 			</LookAt>
 			<styleUrl>#m_ylw-pushpin</styleUrl>
 			<Point>
 				<gx:drawOrder>1</gx:drawOrder>
-				<coordinates>-0.8714883528399875,38.63070936759294,0</coordinates>
+				<coordinates>-0.7971,38.42303055555556,0</coordinates>
 			</Point>
 		</Placemark>
 		<Placemark>
-			<name>E5-Villena</name>
-			<styleUrl>#inline</styleUrl>
+			<name>RP-RA2</name>
+			<styleUrl>#inline1</styleUrl>
 			<LineString>
 				<tessellate>1</tessellate>
 				<coordinates>
-					-0.8714851622174113,38.63071019368299,495.6180483850187 -0.8519446492257121,38.63912457282134,770.9744928437361 
+					-0.7970994423442046,38.42303153355187,361.0757345720142 -0.8224843685163152,38.5871875939582,870.5494114862292 
 				</coordinates>
 			</LineString>
+		</Placemark>
+		<Placemark>
+			<name>RA2</name>
+			<LookAt>
+				<longitude>-0.6715464308274054</longitude>
+				<latitude>38.37481657665757</latitude>
+				<altitude>0</altitude>
+				<heading>0.01525541146605781</heading>
+				<tilt>54.37784942121053</tilt>
+				<range>703.6989665404628</range>
+				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+			</LookAt>
+			<styleUrl>#m_ylw-pushpin</styleUrl>
+			<Point>
+				<gx:drawOrder>1</gx:drawOrder>
+				<coordinates>-0.8224861111111113,38.58719444444445,0</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark>
+			<name>RA2-Villena</name>
+			<styleUrl>#inline5</styleUrl>
+			<LineString>
+				<tessellate>1</tessellate>
+				<coordinates>
+					-0.8224859301802134,38.58719230731245,870.4745442126788 -0.8519372319428342,38.63912723528564,771.157905617899 
+				</coordinates>
+			</LineString>
+		</Placemark>
+		<Placemark>
+			<name>VILLENA</name>
+			<LookAt>
+				<longitude>-3.999999999999546</longitude>
+				<latitude>40.00000000000001</latitude>
+				<altitude>0</altitude>
+				<heading>3.025502640742171e-13</heading>
+				<tilt>0</tilt>
+				<range>11001000</range>
+				<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+			</LookAt>
+			<styleUrl>#m_ylw-pushpin0</styleUrl>
+			<Point>
+				<gx:drawOrder>1</gx:drawOrder>
+				<coordinates>-0.8519388888888889,38.63913055555555,0</coordinates>
+			</Point>
 		</Placemark>
 	</Folder>
 </Document>

@@ -7,29 +7,28 @@ clc
 
 %% DATOS. Definimos las coordenadas de las estaciones en grados minutos y segundos
 % Si la latitud o la longitud son negativas, se considera elsigno negativo
-% tanto para los grados como para los minutos y segundos
+% tanto para los grados como para los minutos y segundos  
+  lat_et1grados=38; 
+  lat_et1minutos=26; 
+  lat_et1segundos=56.83; 
 
-lat_et1grados=38; 
-lat_et1minutos=21; 
-lat_et1segundos=54.7; 
+  lon_et1grados=-0; 
+  lon_et1minutos=-43; 
+  lon_et1segundos=-35.63;
 
-lon_et1grados=-0; 
-lon_et1minutos=-40; 
-lon_et1segundos=-40.43; 
+  lat_et2grados=38; 
+  lat_et2minutos=32; 
+  lat_et2segundos=18.25; 
 
-lat_et2grados=38; 
-lat_et2minutos=25; 
-lat_et2segundos=22.91; 
+  lon_et2grados=-0; 
+  lon_et2minutos=-51; 
+  lon_et2segundos=-8.48;
 
-lon_et2grados=-0; 
-lon_et2minutos=-47; 
-lon_et2segundos=-49.56; 
+
 
 %% Convertimos las coordenadas a grados decimales
-
 lat_et1=lat_et1grados+(lat_et1minutos/60)+(lat_et1segundos/3600); 
 lon_et1=lon_et1grados+(lon_et1minutos/60)+(lon_et1segundos/3600); 
-
 lat_et2=lat_et2grados+(lat_et2minutos/60)+(lat_et2segundos/3600);
 lon_et2=lon_et2grados+(lon_et2minutos/60)+(lon_et2segundos/3600);
 
@@ -44,8 +43,8 @@ Get1=44.8; %un unico valor es gmax o una matriz con dos filas (fila 1 valores de
 Ltet1=1.5; %dB
 Get2=44.8; %un unico valor es gmax o una matriz con dos filas (fila 1 valores de ganancia en dB y fila 2 valores de angulo)
 Ltet2=1.5; %dB
-het2=23; %m
-het1=23; %m
+het2=15; %m
+het1=15; %m
 
 %% Generamos las estaciones 1 y 2 con todos sus parámetros
 
