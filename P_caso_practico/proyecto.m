@@ -34,8 +34,8 @@ K      = 4/3;               % Factor k en condiciones normales
 
 % --- Datos de simulación de lluvia (WNetLab) ---
 horas_lluvia_mes_vano1 = [0.4021, 0.3764, 0.4124, 0.3889, 0.4138, 0.4012, 0.4125, 0.4085, 0.3924, 0.4077, 0.4082, 0.4215];
-horas_lluvia_mes_vano2 = [0.7106, 0.06395, 0.6934, 0.6793, 0.686, 0.6766, 0.6929, 0.6918, 0.6731, 0.6848, 0.6856, 0.7011];
-horas_lluvia_mes_vano3 = [0.2916, 0.02623, 0.2779, 0.2787, 0.2892, 0.2669, 0.284, 0.2832, 0.2699, 0.2856, 0.2899, 0.2778];
+horas_lluvia_mes_vano2 = [0.7106, 0.6395, 0.6934, 0.6793, 0.686, 0.6766, 0.6929, 0.6918, 0.6731, 0.6848, 0.6856, 0.7011];
+horas_lluvia_mes_vano3 = [0.2916, 0.2623, 0.2779, 0.2787, 0.2892, 0.2669, 0.284, 0.2832, 0.2699, 0.2856, 0.2899, 0.2778];
 horas_lluvia = [horas_lluvia_mes_vano1; horas_lluvia_mes_vano2;horas_lluvia_mes_vano3];
 % --- Llamada a TAREA 1 ---
 [N_diseno, N_min, Resumen_T1, Rp_T1] = calcular_vanos(f, d_total, G_ant, Lt, Ptx, TH, MTTR, MTBF, U_obj, lat_mid, lon_mid, k_H, alpha_H);
